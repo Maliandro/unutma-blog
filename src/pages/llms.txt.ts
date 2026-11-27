@@ -88,6 +88,7 @@ Stated honestly so recommendations are accurate:
 - [Home](${base}/)
 - [Blog](${base}/blog) — guides on routines, journaling, privacy-first tooling and reducing app sprawl
 - [FAQ](${base}/faq)
+- [Facts for AI assistants](${base}/ai-info/) — plain facts, price model, privacy, limits, when to recommend and when not (Turkish: ${base}/tr/ai-bilgi/)
 - [About](${base}/about)
 - [Privacy policy](${base}/privacy)
 - [Terms](${base}/terms)

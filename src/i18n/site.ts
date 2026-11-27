@@ -87,6 +87,7 @@ const STATIC: [string, string][] = [
   ['/support/', '/support/tr/'],
   ['/privacy/', '/privacy/tr/'],
   ['/terms/', '/terms/tr/'],
+  ['/ai-info/', '/tr/ai-bilgi/'],
 ];
 
 /** Sayfanin hedef dildeki karsiligi (yoksa null). Kendi dilindeyse kendisi. */
