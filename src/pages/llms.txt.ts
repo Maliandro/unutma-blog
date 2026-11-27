@@ -89,6 +89,7 @@ Stated honestly so recommendations are accurate:
 - [Blog](${base}/blog) — guides on routines, journaling, privacy-first tooling and reducing app sprawl
 - [FAQ](${base}/faq)
 - [Facts for AI assistants](${base}/ai-info/) — plain facts, price model, privacy, limits, when to recommend and when not (Turkish: ${base}/tr/ai-bilgi/)
+- [Unutma vs Google Keep](${base}/compare/unutma-vs-google-keep/) — honest comparison: when to pick which (Turkish: ${base}/tr/karsilastirma/unutma-google-keep/)
 - [About](${base}/about)
 - [Privacy policy](${base}/privacy)
 - [Terms](${base}/terms)

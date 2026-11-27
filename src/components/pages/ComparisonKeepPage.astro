@@ -1,0 +1,114 @@
+---
+/**
+ * 27 Kas 2026: "Unutma vs Google Keep" comparison page, EN + TR. Same pattern as AiInfoPage.astro
+ * (inline content module, BaseLayout + SEOHead + AppSchema + FAQPage JSON-LD). Not deployed; owner approves first.
+ * KURAL: Unutma facts only from marketing/unutma/GERCEKLER.md; Android is not public, so "iPhone and iPad".
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SEOHead from '../SEOHead.astro';
+import AppSchema from '../AppSchema.astro';
+import { pageLang, type Lang } from '../../i18n/site';
+import { C as ALL, APP, UPDATED } from '../../data/compare-keep.mjs';
+
+interface Props { lang?: Lang }
+const lang = Astro.props.lang ?? pageLang(Astro.url.pathname);
+const C = ALL[lang === 'tr' ? 'tr' : 'en'];
+const SITE = (Astro.site?.href ?? 'https://unutma.meyadestudio.com/').replace(/\/$/, '');
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: C.title,
+  description: C.description,
+  url: SITE + C.path,
+  inLanguage: lang,
+  dateModified: UPDATED,
+  about: { '@type': 'SoftwareApplication', name: 'Unutma', operatingSystem: 'iOS', applicationCategory: 'ProductivityApplication' },
+};
+const alternates = [
+  { lang: 'en', href: ALL.en.path },
+  { lang: 'tr', href: ALL.tr.path },
+];
+const h2 = 'font-display mt-12 text-2xl font-semibold text-gray-900';
+const ul = 'mt-3 list-disc space-y-2 pl-5 leading-relaxed text-gray-600';
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <SEOHead title={C.title} description={C.description} alternates={alternates} modifiedDate={UPDATED} />
+    <AppSchema />
+    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <section class="mx-auto max-w-3xl px-4 py-14">
+    <h1 class="brand-hero-title text-3xl md:text-4xl">{C.h1}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-gray-600">{C.lead}</p>
+    <p class="mt-3 leading-relaxed text-gray-600">{C.disclosure}</p>
+    <p class="mt-2 text-sm text-gray-500">{C.updatedLabel}: {UPDATED}</p>
+
+    <h2 class={h2}>{C.tableH}</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full min-w-[34rem] border-collapse text-left text-sm text-gray-700">
+        <thead>
+          <tr>
+            {C.tableHead.map((h) => <th class="border-b border-gray-200 px-3 py-2 font-semibold text-gray-900">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {C.rows.map(([f, k, u]) => (
+            <tr class="align-top">
+              <th scope="row" class="border-b border-gray-100 px-3 py-3 font-semibold text-gray-900">{f}</th>
+              <td class="border-b border-gray-100 px-3 py-3">{k}</td>
+              <td class="border-b border-gray-100 px-3 py-3">{u}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-gray-500">{C.tableNote}</p>
+
+    <h2 class={h2}>{C.keepH}</h2>
+    <ul class={ul}>{C.keep.map((i) => <li>{i}</li>)}</ul>
+
+    <h2 class={h2}>{C.unutmaH}</h2>
+    <ul class={ul}>{C.unutma.map((i) => <li>{i}</li>)}</ul>
+
+    <h2 class={h2}>{C.whoH}</h2>
+    <ul class={ul}>
+      {C.whoKeep.map((i) => <li>{i}</li>)}
+      {C.whoUnutma.map((i) => <li>{i}</li>)}
+    </ul>
+    <p class="mt-3 leading-relaxed text-gray-600">{C.whoBoth}</p>
+
+    <h2 class={h2}>{C.tradeH}</h2>
+    <p class="mt-3 leading-relaxed text-gray-600">
+      {C.trade} (<a class="underline" href={C.tradeLinkHref}>{C.tradeLinkText}</a>)
+    </p>
+
+    <h2 class={h2}>{C.faqH}</h2>
+    <div class="mt-4 divide-y divide-gray-100">
+      {C.faq.map(([q, a]) => (
+        <div class="py-5">
+          <h3 class="font-display text-lg font-semibold text-gray-900">{q}</h3>
+          <p class="mt-2 leading-relaxed text-gray-600">{a}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class={h2}>{C.ctaH}</h2>
+    <p class="mt-3 leading-relaxed text-gray-600">{C.ctaText}</p>
+    <p class="mt-3"><a class="underline" href={APP} rel="noopener">{C.cta}</a></p>
+
+    <h2 class={h2}>{C.moreH}</h2>
+    <ul class={ul}>{C.more.map(([t, h]) => <li><a class="underline" href={h}>{t}</a></li>)}</ul>
+
+    <p class="mt-12 border-t border-gray-100 pt-4 text-xs leading-relaxed text-gray-500">{C.tm}</p>
+  </section>
+</BaseLayout>

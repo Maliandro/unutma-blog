@@ -88,6 +88,7 @@ const STATIC: [string, string][] = [
   ['/privacy/', '/privacy/tr/'],
   ['/terms/', '/terms/tr/'],
   ['/ai-info/', '/tr/ai-bilgi/'],
+  ['/compare/unutma-vs-google-keep/', '/tr/karsilastirma/unutma-google-keep/'],
 ];
 
 /** Sayfanin hedef dildeki karsiligi (yoksa null). Kendi dilindeyse kendisi. */

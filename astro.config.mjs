@@ -13,7 +13,7 @@ const EN_BY_TR = Object.fromEntries(Object.entries(SLUGS).map(([en, tr]) => [tr,
 const TAGS = JSON.parse(fs.readFileSync(new URL('./src/i18n/etiket-haritasi.json', import.meta.url), 'utf8'));
 const TAG_EN_BY_TR = Object.fromEntries(Object.entries(TAGS).map(([en, tr]) => [tr, en]));
 const dec = (x) => { try { return decodeURIComponent(x).toLowerCase(); } catch { return x.toLowerCase(); } };
-const STATIC = [['/', '/tr/'], ['/blog/', '/tr/blog/'], ['/faq/', '/tr/sss/'], ['/about/', '/tr/hakkinda/'], ['/support/', '/support/tr/'], ['/privacy/', '/privacy/tr/'], ['/terms/', '/terms/tr/'], ['/ai-info/', '/tr/ai-bilgi/']];
+const STATIC = [['/', '/tr/'], ['/blog/', '/tr/blog/'], ['/faq/', '/tr/sss/'], ['/about/', '/tr/hakkinda/'], ['/support/', '/support/tr/'], ['/privacy/', '/privacy/tr/'], ['/terms/', '/terms/tr/'], ['/ai-info/', '/tr/ai-bilgi/'], ['/compare/unutma-vs-google-keep/', '/tr/karsilastirma/unutma-google-keep/']];
 function trAlternate(p) {
   for (const [en, tr] of STATIC) if (p === en || p === tr) return { en, tr };
   let m;

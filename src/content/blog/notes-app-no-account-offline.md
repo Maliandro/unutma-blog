@@ -122,6 +122,8 @@ There are no ads. Usage statistics stay off unless you turn them on yourself.
 
 Nothing is deleted or hidden. Everything you already wrote stays on your phone and stays readable, and reminders you already set keep ringing. Adding new entries and editing existing ones needs Premium (monthly, yearly or one-time lifetime).
 
+For a side-by-side look at both apps, see [Unutma vs Google Keep](/compare/unutma-vs-google-keep/).
+
 ## Bottom line
 
 If you need a laptop, live shared lists, or location reminders, an account-based cloud note app is the better choice, and many are free. If you want a **notes app with no account**, where everything stays on your phone and works offline, Unutma was built for that.

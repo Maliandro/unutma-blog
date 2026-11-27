@@ -117,6 +117,8 @@ Reklam yok. Siz açmadıkça kullanım istatistiği kapalı kalır.
 
 Hiçbir şey silinmez ya da gizlenmez. Daha önce yazdığınız her şey telefonunuzda kalır ve ücretsiz planda okunabilir olur.
 
+İki uygulamanın yan yana karşılaştırması için: [Unutma ve Google Keep](/tr/karsilastirma/unutma-google-keep/).
+
 ## Sonuç
 
 Bir dizüstü bilgisayara, canlı paylaşılan listelere ya da konum hatırlatıcılarına ihtiyacınız varsa hesap tabanlı bir bulut not uygulaması daha iyi seçim ve çoğu ücretsiz. Her şeyin telefonunuzda kaldığı ve çevrimdışı çalıştığı **hesapsız bir not uygulaması** istiyorsanız Unutma tam bunun için yapıldı.
