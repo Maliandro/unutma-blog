@@ -10,8 +10,11 @@
 name: Daily scheduled-post rebuild
 
 on:
-  schedule:
-    - cron: "0 6 * * *"
+  # KAPALI (29 Kas 2026): canli site unutma.meyadestudio.com Cloudflare Pages (unutma-site,
+  # git bagli degil, wrangler ile elle yuklenir). Vercel artik yalniz eski adresten 308
+  # yonlendirme yapiyor; bu is Vercel'i bosuna derliyordu. Cloudflare anahtari GitHub'da yok.
+  # schedule:
+  #   - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       force:
